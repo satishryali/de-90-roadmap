@@ -1,0 +1,13 @@
+{
+    "python.terminal.useEnvFile": true,
+    "[python]": {
+        "editor.inlineSuggest.enabled": false,
+        "editor.quickSuggestions": {
+            "other": "off",
+            "comments": "off",
+            "strings": "off"
+        },
+        "editor.suggestOnTriggerCharacters": false,
+        "editor.tabCompletion": "off"
+    }
+}
