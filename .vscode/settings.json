@@ -1,13 +1,15 @@
 {
     "python.terminal.useEnvFile": true,
-    "[python]": {
-        "editor.inlineSuggest.enabled": false,
-        "editor.quickSuggestions": {
-            "other": "off",
-            "comments": "off",
-            "strings": "off"
-        },
-        "editor.suggestOnTriggerCharacters": false,
-        "editor.tabCompletion": "off"
-    }
+    "editor.inlineSuggest.enabled": false,
+    "editor.quickSuggestions": {
+        "other": "off",
+        "comments": "off",
+        "strings": "off"
+    },
+    "editor.suggestOnTriggerCharacters": false,
+    "editor.tabCompletion": "off",
+    "github.copilot.enable": {
+        "*": false
+    },
+    "github.copilot.nextEditSuggestions.enabled": false
 }

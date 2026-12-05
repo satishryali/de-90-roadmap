@@ -8,7 +8,6 @@ load_dotenv(config_dir)
 
 config = configparser.ConfigParser()
 config_path = os.getenv('config_path')
-print(config_path)
 config.read(config_path)
 
 
@@ -27,3 +26,4 @@ class mysql_config:
     password = config['mysql']["password"]
     port = config.getint('mysql',"port")
     database = config['mysql']["database"] 
+
