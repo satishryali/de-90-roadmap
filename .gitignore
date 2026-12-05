@@ -1,4 +1,7 @@
 #configs
 config
 
-
+#ignoring unnecessary files
+.venv/
+__pycache__/
+*.pyc
