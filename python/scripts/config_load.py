@@ -27,3 +27,4 @@ class mysql_config:
     password = config['mysql']["password"]
     port = config.getint('mysql',"port")
     database = config['mysql']["database"] 
+
