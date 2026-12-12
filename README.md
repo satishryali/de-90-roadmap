@@ -52,3 +52,58 @@ Welcome to my 90-day upskilling repository! Over the next 90 days, I am building
 - [PySpark & Databricks Transformations](./cheat-sheets/)
 - [Azure Data Factory & ADLS Gen2 Notes](./cheat-sheets/)
 - [RAG, Agents & LLM Evals Guide](./cheat-sheets/)
+
+## Deploy with Jenkins
+
+Jenkins deploys the Git commit selected by the job to **dev on your workstation**. A promotion build waits for you to test and approve that same commit before deploying it to **production on the home server**. Jenkins does not start Airflow jobs in either environment.
+
+| Commit contains | What Jenkins does |
+| --- | --- |
+| Versioned SQL in [`postgres/migrations/`](./postgres/migrations/) | Flyway applies pending PostgreSQL migrations in order and records what ran. Add a new file such as `V2__add_sales_column.sql` instead of editing an applied migration. Other SQL, including practice inserts, is not executed. |
+| Tracked files in `python/` or `java/` | Jenkins prepares the files locally for dev or uploads them over SSH for production. It installs Python dependencies into a `.venv` for that release on the target. After dependency installation and migrations succeed, it points `current` at the new release. It does not build Java, execute the files, or deploy Airflow DAGs. |
+
+### Add a Python dependency
+
+[`python/requirements.txt`](./python/requirements.txt) records exact package versions, including indirect dependencies. When you add or upgrade a library, update the pins, test them together on Python 3.12, and commit the manifest with the code. For example, install it in an activated local virtual environment with `python -m pip install -r python/requirements.txt` and verify with `python -m pip check`. Don't commit your `.venv` or a dump of unrelated editor and notebook packages. Jenkins reads the manifest from the same Git commit on both targets; each machine downloads the pinned packages from its configured package index.
+
+### One-time setup
+
+1. Run a Linux Jenkins agent on your workstation and label it `roadmap-deploy`. Install Git, Bash, `tar`, `flock`, GNU `mv`, and the [Flyway CLI](https://documentation.red-gate.com/flyway/reference/usage/command-line) on that agent. Both the agent and the home server need `python3` (use Python 3.12 with `venv` support) and access to a Python package index. If the agent runs in a container, mount the workstation's dev release directory into the container. Use a dedicated release directory with no spaces, writable by Jenkins. For production, the agent also needs OpenSSH (`ssh` and `ssh-agent`) and access to the home server's SSH and PostgreSQL endpoints, for example over your LAN or VPN. The home server needs `tar`, `flock`, and GNU `mv`.
+2. Under the Jenkins agent's **Node Properties → Environment variables**, configure dev first. Add the production settings only when you are ready to promote:
+
+   | Variable | Example or purpose |
+   | --- | --- |
+   | `DEV_DEPLOY_ROOT` | `/srv/de-90-roadmap-dev` on the workstation, or the equivalent mount path inside the Jenkins agent |
+   | `DEV_FLYWAY_URL` | `jdbc:postgresql://localhost:5432/roadmap_dev` (use the database address **from the agent**, which may differ inside Docker) |
+   | `PROD_DEPLOY_ROOT` | `/srv/de-90-roadmap` on the home server, writable by the SSH account |
+   | `PROD_FLYWAY_URL` | `jdbc:postgresql://home-server:5432/roadmap_prod` (use a separate database from dev) |
+   | `DEPLOY_SSH_TARGET` | `deploy@home-server` |
+   | `DEPLOY_SSH_PORT` | Optional; defaults to `22` |
+
+3. Install the Pipeline, Git, and Credentials Binding plugins and add `roadmap-dev-postgres` as a **Username with password** credential. For home-server promotion, install the SSH Agent plugin and add the credentials below. Scope them to the deployment job's folder rather than sharing with untrusted jobs. Keep usernames and passwords out of the JDBC URLs. Each DB role needs permission to apply migrations in its own database. Let it create Flyway's `de90_roadmap_deploy` schema, or have an admin create the schema owned by that role.
+
+   | ID | Kind and value |
+   | --- | --- |
+   | `roadmap-prod-postgres` | **Username with password** for the home-server migration role |
+   | `roadmap-prod-ssh` | **SSH Username with private key** for the account in `DEPLOY_SSH_TARGET`; authorize its public key on the home server |
+   | `roadmap-prod-known-hosts` | **Secret file** containing the home server's verified SSH `known_hosts` entry |
+
+4. Configure the Jenkins job as **Pipeline script from SCM → Git**, with this repository and script path `Jenkinsfile`. Use a branch whose pipeline changes are trusted before adding production credentials. Don't run unreviewed branches or PRs in the production-capable job. If you want dev deploys on push, configure a GitHub webhook or enable **Poll SCM** (`H/5 * * * *`); the promotion parameter defaults to off.
+
+### Deploy and promote
+
+1. For dev only, run the job with `PROMOTE_TO_HOME_SERVER` unchecked. Test the dev database and run jobs from your local dev release as needed. The dev-only build never uses the production credentials.
+2. To promote, use **Build with Parameters** with `PROMOTE_TO_HOME_SERVER` checked. Jenkins deploys to dev and pauses. The approval prompt shows the full Git commit. Verify that this is the commit you tested (or test it now), then click **Deploy to home server**. Jenkins uses the same checkout for production, even if the branch advances while you are testing. If dev fails, or you abort or leave approval unanswered for two hours, production does not run.
+
+### Run from Airflow
+
+For Python, have the Airflow **worker** resolve `current` once and use that release's interpreter and script together:
+
+```bash
+release=$(readlink -f /srv/de-90-roadmap/current)
+"$release/.venv/bin/python" "$release/python/scripts/Data_load.py"
+```
+
+The worker needs read access to the release. If it runs in a container, the release must be visible at the same absolute path and the worker must have a compatible Python installation at the same base interpreter path; a virtual environment cannot be copied between different runtimes. Set job configuration and secrets separately in Airflow (for example, `config_path` and `data_folder` for the current Python scripts). For Java, Jenkins only publishes the tracked files today; this repository has no Java build manifest or packaged application yet.
+
+After the first successful run, check `SELECT to_regclass('public.sales');` in the target database and check that the environment's `current` symlink points to the expected revision. A file preparation, dependency installation, or migration failure leaves the previous code release active. If activation fails after migrations succeeded, fix the server issue and retry the **same commit**; Flyway won't reapply migrations already recorded as successful. Database and file deployments are not a single transaction, so changes should remain compatible with the previous code release. Old release folders are retained; do not delete one that a running Airflow task is still using.
