@@ -1,6 +1,6 @@
 import socket
 
-with socket.socker() as listener:
+with socket.socket() as listener:
     listener.bind(("192.168.1.195",9000))
     listener.listen()
     print("Waiting for a connection on port 9000...")
