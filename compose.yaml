@@ -2,18 +2,22 @@
 services:
   postgres:
     #profiles: [postgres_db]
-    container_name: postgres
     image: postgres:latest
     environment: 
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: 
-      POSTGRES_DB: sales
+      POSTGRES_USER: ${ROADMAP_POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${ROADMAP_POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${ROADMAP_POSTGRES_DB:-sales}
     ports: 
-      - "127.0.0.1:5432:5432"
+      - "127.0.0.1:${ROADMAP_POSTGRES_PORT:-5432}:5432"
     volumes: 
       - pg_data:/var/lib/postgresql
     restart: unless-stopped
     shm_size: 250mb
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 2s
+      timeout: 3s
+      retries: 30
 
 
 #vault

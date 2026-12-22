@@ -90,6 +90,12 @@ Jenkins deploys the Git commit selected by the job to **dev on your workstation*
 
 4. Configure the Jenkins job as **Pipeline script from SCM → Git**, with this repository and script path `Jenkinsfile`. Use a branch whose pipeline changes are trusted before adding production credentials. Don't run unreviewed branches or PRs in the production-capable job. If you want dev deploys on push, configure a GitHub webhook or enable **Poll SCM** (`H/5 * * * *`); the promotion parameter defaults to off.
 
+### Restore dev PostgreSQL without running migrations
+
+If the workstation database is missing, run Jenkins **Build with Parameters** with `DEV_POSTGRES_ONLY` checked and `PROMOTE_TO_HOME_SERVER` unchecked. The workstation agent needs Docker Compose with access to the workstation's Docker daemon. Set `DEV_FLYWAY_URL` to the local address Jenkins should use, for example `jdbc:postgresql://127.0.0.1:55432/roadmap_dev`. The job reads the port and database name from that URL, and the initial role name and password from the `roadmap-dev-postgres` credential. It does not require Vault to be running.
+
+This starts only the PostgreSQL service and verifies the dev database login. It skips Flyway, the application deployment, and the home server. The PostgreSQL data stays in the `roadmap-dev-postgres_pg_data` volume between runs. The initial database, username, and password apply only when the volume is empty; updating the Jenkins credential alone does not change an existing PostgreSQL password.
+
 ### Deploy and promote
 
 1. For dev only, run the job with `PROMOTE_TO_HOME_SERVER` unchecked. Test the dev database and run jobs from your local dev release as needed. The dev-only build never uses the production credentials.
