@@ -37,7 +37,19 @@ services:
         soft: -1
         hard: -1
 
+#jenkins
+  jenkins:
+    #profiles: [jenkins]
+    container_name: jenkins
+    image: jenkins/jenkins:lts-jdk21
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+    restart: unless-stopped
+    
+
 volumes:
   pg_data:
   vault_data:  
-  
+  jenkins_data:
