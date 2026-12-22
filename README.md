@@ -90,16 +90,38 @@ Jenkins deploys the Git commit selected by the job to **dev on your workstation*
 
 4. Configure the Jenkins job as **Pipeline script from SCM → Git**, with this repository and script path `Jenkinsfile`. Use a branch whose pipeline changes are trusted before adding production credentials. Don't run unreviewed branches or PRs in the production-capable job. If you want dev deploys on push, configure a GitHub webhook or enable **Poll SCM** (`H/5 * * * *`); the promotion parameter defaults to off.
 
-### Restore dev PostgreSQL without running migrations
-
-If the workstation database is missing, run Jenkins **Build with Parameters** with `DEV_POSTGRES_ONLY` checked and `PROMOTE_TO_HOME_SERVER` unchecked. The workstation agent needs Docker Compose with access to the workstation's Docker daemon. Set `DEV_FLYWAY_URL` to the local address Jenkins should use, for example `jdbc:postgresql://127.0.0.1:55432/roadmap_dev`. The job reads the port and database name from that URL, and the initial role name and password from the `roadmap-dev-postgres` credential. It does not require Vault to be running.
-
-This starts only the PostgreSQL service and verifies the dev database login. It skips Flyway, the application deployment, and the home server. The PostgreSQL data stays in the `roadmap-dev-postgres_pg_data` volume between runs. The initial database, username, and password apply only when the volume is empty; updating the Jenkins credential alone does not change an existing PostgreSQL password.
-
 ### Deploy and promote
 
 1. For dev only, run the job with `PROMOTE_TO_HOME_SERVER` unchecked. Test the dev database and run jobs from your local dev release as needed. The dev-only build never uses the production credentials.
 2. To promote, use **Build with Parameters** with `PROMOTE_TO_HOME_SERVER` checked. Jenkins deploys to dev and pauses. The approval prompt shows the full Git commit. Verify that this is the commit you tested (or test it now), then click **Deploy to home server**. Jenkins uses the same checkout for production, even if the branch advances while you are testing. If dev fails, or you abort or leave approval unanswered for two hours, production does not run.
+
+### Vault and dev PostgreSQL
+
+The homeserver's [Vault stack](deploy/vault/compose.yaml) runs independently of Jenkins and PostgreSQL. Update it from a trusted Git checkout on the homeserver with `docker compose -f deploy/vault/compose.yaml up -d`. Its API and UI bind to the homeserver loopback only. From the workstation, keep this SSH tunnel open:
+
+```bash
+ssh -N -L 8200:127.0.0.1:8200 satish@192.168.1.195
+```
+
+Use the `userpass` auth method. The `roadmap-local` login reads `secret/local/postgres`; the `roadmap-homeserver` login reads `secret/homeserver/postgres`. Git stores the [policies](deploy/vault/policies) but not login passwords, database passwords, or unseal keys. After a Vault restart, the operator must unseal it using the separately backed-up key shares before clients can read credentials.
+
+To start a fresh dev database from the repository on your workstation, sign in to Vault and start only the PostgreSQL service:
+
+```bash
+(
+    set -e
+    export VAULT_ADDR=http://127.0.0.1:8200
+    vault login -no-print -method=userpass username=roadmap-local
+    export ROADMAP_POSTGRES_USER ROADMAP_POSTGRES_DB ROADMAP_POSTGRES_PORT ROADMAP_POSTGRES_PASSWORD
+    ROADMAP_POSTGRES_USER=$(vault kv get -field=username secret/local/postgres)
+    ROADMAP_POSTGRES_DB=$(vault kv get -field=database secret/local/postgres)
+    ROADMAP_POSTGRES_PORT=$(vault kv get -field=port secret/local/postgres)
+    ROADMAP_POSTGRES_PASSWORD=$(vault kv get -field=password secret/local/postgres)
+    docker compose --project-name roadmap-dev-postgres up -d --wait postgres
+)
+```
+
+On an empty volume this initializes the database and its login, not application tables. On an existing volume, updating a Vault value does not rotate the database password. Jenkins still uses its configured credentials: update `roadmap-dev-postgres` with the Vault values before running a normal dev build. The homeserver secret contains the existing database login; it does not replace or reinitialize the homeserver database.
 
 ### Run from Airflow
 

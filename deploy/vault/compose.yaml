@@ -1,0 +1,24 @@
+name: roadmap-vault
+
+services:
+  vault:
+    # Vault 2.2.3
+    image: hashicorp/vault@sha256:df86384e9c87a4b5fdabfd7440a2f00ca5689cbc78742278d53900dec781bf0f
+    command: ["server", "-config=/etc/roadmap-vault.hcl"]
+    cap_add:
+      - IPC_LOCK
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+    ports:
+      - "127.0.0.1:8200:8200"
+    restart: unless-stopped
+    volumes:
+      - data:/vault/file
+      - ./server.hcl:/etc/roadmap-vault.hcl:ro
+
+volumes:
+  data:
