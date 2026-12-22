@@ -1,0 +1,55 @@
+#postgres
+services:
+  postgres:
+    #profiles: [postgres_db]
+    container_name: postgres
+    image: postgres:latest
+    environment: 
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 
+      POSTGRES_DB: sales
+    ports: 
+      - "127.0.0.1:5432:5432"
+    volumes: 
+      - pg_data:/var/lib/postgresql
+    restart: unless-stopped
+    shm_size: 250mb
+
+
+#vault
+  vault:
+    #profiles: [secrets]
+    command: ["server"]
+    container_name: hashicorp_vault
+    image: hashicorp/vault:latest
+    cap_add:
+      - IPC_LOCK
+    environment:
+      VAULT_LOCAL_CONFIG: >- 
+        {"ui":true,"storage":{"file":{"path":"/vault/file"}},"listener":[{"tcp":{"address":"0.0.0.0:8200","tls_disable":true}}]}
+    ports:
+      - "127.0.0.1:8200:8200"
+    restart: unless-stopped
+    volumes:
+      - vault_data:/vault/file
+    ulimits:
+      memlock: 
+        soft: -1
+        hard: -1
+
+#jenkins
+  jenkins:
+    #profiles: [jenkins]
+    container_name: jenkins
+    image: jenkins/jenkins:lts-jdk21
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - jenkins_data:/var/jenkins_home
+    restart: unless-stopped
+    
+
+volumes:
+  pg_data:
+  vault_data:  
+  jenkins_data:
