@@ -33,6 +33,8 @@ pipeline {
     }
 
     parameters {
+        booleanParam(name: 'DEV_POSTGRES_ONLY', defaultValue: false,
+            description: 'Start the Compose PostgreSQL service on the dev agent without running migrations or deploying to the home server.')
         booleanParam(name: 'PROMOTE_TO_HOME_SERVER', defaultValue: false,
             description: 'Deploy to dev first, then wait for approval before deploying the same commit to the home server.')
     }
@@ -48,7 +50,26 @@ pipeline {
             }
         }
 
+        stage('Start dev PostgreSQL') {
+            when { expression { params.DEV_POSTGRES_ONLY == true } }
+            steps {
+                script {
+                    if (params.PROMOTE_TO_HOME_SERVER) {
+                        error('Select either DEV_POSTGRES_ONLY or PROMOTE_TO_HOME_SERVER, not both.')
+                    }
+                }
+                withCredentials([usernamePassword(
+                    credentialsId: 'roadmap-dev-postgres',
+                    usernameVariable: 'ROADMAP_POSTGRES_USER',
+                    passwordVariable: 'DEV_POSTGRES_PASSWORD'
+                )]) {
+                    sh(label: 'Start PostgreSQL only', script: 'bash deploy/dev-postgres.sh')
+                }
+            }
+        }
+
         stage('Deploy to local dev') {
+            when { expression { params.DEV_POSTGRES_ONLY != true } }
             steps {
                 script {
                     withEnv(["DEPLOY_ROOT=${env.DEV_DEPLOY_ROOT ?: ''}", "FLYWAY_URL=${env.DEV_FLYWAY_URL ?: ''}"]) {
@@ -59,7 +80,7 @@ pipeline {
         }
 
         stage('Approve tested commit') {
-            when { expression { params.PROMOTE_TO_HOME_SERVER == true } }
+            when { expression { params.PROMOTE_TO_HOME_SERVER == true && params.DEV_POSTGRES_ONLY != true } }
             steps {
                 timeout(time: 2, unit: 'HOURS') {
                     input id: 'home-server',
@@ -70,7 +91,7 @@ pipeline {
         }
 
         stage('Deploy to home server') {
-            when { expression { params.PROMOTE_TO_HOME_SERVER == true } }
+            when { expression { params.PROMOTE_TO_HOME_SERVER == true && params.DEV_POSTGRES_ONLY != true } }
             steps {
                 sh(label: 'Check separate production database', script: '''
                     : "${PROD_FLYWAY_URL:?Set the home-server PostgreSQL URL}"
