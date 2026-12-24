@@ -1,0 +1,24 @@
+info:
+  name: Api Test
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:8000/sales
+  body:
+    type: json
+    data: |-
+      {
+        "product_name": "Keyboard",
+        "category": "Accessories",
+        "quantity": 2,
+        "unit_price": 25.00
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true
