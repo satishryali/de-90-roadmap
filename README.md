@@ -94,11 +94,9 @@ Use **Build with Parameters** and check `PROMOTE_TO_HOME_SERVER`. Verify the com
 
 ### Vault and optional workstation PostgreSQL
 
-The homeserver's [Vault stack](deploy/vault/compose.yaml) runs independently of Jenkins and PostgreSQL. Update it from a trusted Git checkout on the homeserver with `docker compose -f deploy/vault/compose.yaml up -d`. Its API and UI bind to the homeserver loopback only. From the workstation, keep this SSH tunnel open:
+The homeserver's [Vault stack](deploy/vault/compose.yaml) runs independently of Jenkins and PostgreSQL. Vault listens on the homeserver loopback. The [LAN HTTPS proxy](deploy/vault/compose.lan.yaml) serves [the Vault UI](https://192.168.1.195:8200/ui/) directly to clients on `192.168.1.0/24`. Trust the homeserver Vault CA certificate on each client before signing in.
 
-```bash
-ssh -N -L 127.0.0.1:18200:127.0.0.1:8200 satish@192.168.1.195
-```
+To update the proxy from a trusted Git checkout, set `ROADMAP_VAULT_TLS_DIR` to the protected directory holding `server.crt` and `server.key`, then run `docker compose -f deploy/vault/compose.lan.yaml up -d`. The TLS files are not stored in Git. Updating the proxy does not restart Vault.
 
 Use the `userpass` auth method. The `roadmap-local` login reads `secret/local/postgres`; the `roadmap-homeserver` login reads `secret/homeserver/postgres`. Git stores the [policies](deploy/vault/policies) but not login passwords, database passwords, or unseal keys. After a Vault restart, the operator must unseal it using the separately backed-up key shares before clients can read credentials.
 
@@ -107,7 +105,8 @@ If you want a database for your own development, sign in to Vault on your workst
 ```bash
 (
     set -e
-    export VAULT_ADDR=http://127.0.0.1:18200
+    export VAULT_ADDR=https://192.168.1.195:8200
+    export VAULT_CACERT="$HOME/.local/share/roadmap-vault/ca.crt"
     vault login -no-print -method=userpass username=roadmap-local
     export ROADMAP_POSTGRES_USER ROADMAP_POSTGRES_DB ROADMAP_POSTGRES_PORT ROADMAP_POSTGRES_PASSWORD
     ROADMAP_POSTGRES_USER=$(vault kv get -field=username secret/local/postgres)

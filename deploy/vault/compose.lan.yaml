@@ -1,0 +1,16 @@
+name: roadmap-vault-lan
+
+services:
+  https:
+    image: nginx:alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
+    network_mode: host
+    entrypoint: ["nginx", "-g", "daemon off;"]
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+    volumes:
+      - ./nginx.lan.conf:/etc/nginx/nginx.conf:ro
+      - ${ROADMAP_VAULT_TLS_DIR:?Set the Vault TLS directory}/server.crt:/etc/nginx/tls/server.crt:ro
+      - ${ROADMAP_VAULT_TLS_DIR:?Set the Vault TLS directory}/server.key:/etc/nginx/tls/server.key:ro
+    restart: unless-stopped
