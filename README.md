@@ -55,32 +55,30 @@ Welcome to my 90-day upskilling repository! Over the next 90 days, I am building
 
 ## Deploy with Jenkins
 
-Jenkins deploys the Git commit selected by the job to **dev on your workstation**. A promotion build waits for you to test and approve that same commit before deploying it to **production on the home server**. Jenkins does not start Airflow jobs in either environment.
+Jenkins runs on the homeserver. It checks out the Git commit selected by the job and deploys it only when requested and approved. It does not run a dev build, depend on the workstation, or start Airflow jobs.
 
 | Commit contains | What Jenkins does |
 | --- | --- |
 | Versioned SQL in [`postgres/migrations/`](./postgres/migrations/) | Flyway applies pending PostgreSQL migrations in order and records what ran. Add a new file such as `V2__add_sales_column.sql` instead of editing an applied migration. Other SQL, including practice inserts, is not executed. |
-| Tracked files in `python/` or `java/` | Jenkins prepares the files locally for dev or uploads them over SSH for production. It installs Python dependencies into a `.venv` for that release on the target. After dependency installation and migrations succeed, it points `current` at the new release. It does not build Java, execute the files, or deploy Airflow DAGs. |
+| Tracked files in `python/` or `java/` | Jenkins uploads these files to the release directory over SSH. It installs Python dependencies into a `.venv` for that release on the target. After dependency installation and migrations succeed, it points `current` at the new release. It does not build Java, execute the files, or deploy Airflow DAGs. |
 
 ### Add a Python dependency
 
-[`python/requirements.txt`](./python/requirements.txt) records exact package versions, including indirect dependencies. When you add or upgrade a library, update the pins, test them together on Python 3.12, and commit the manifest with the code. For example, install it in an activated local virtual environment with `python -m pip install -r python/requirements.txt` and verify with `python -m pip check`. Don't commit your `.venv` or a dump of unrelated editor and notebook packages. Jenkins reads the manifest from the same Git commit on both targets; each machine downloads the pinned packages from its configured package index.
+[`python/requirements.txt`](./python/requirements.txt) records exact package versions, including indirect dependencies. When you add or upgrade a library, update the pins, test them together on Python 3.12, and commit the manifest with the code. For example, install it in an activated local virtual environment with `python -m pip install -r python/requirements.txt` and verify with `python -m pip check`. Don't commit your `.venv` or a dump of unrelated editor and notebook packages. The homeserver installs the pinned packages from its configured package index.
 
 ### One-time setup
 
-1. Run a Linux Jenkins agent on your workstation and label it `roadmap-deploy`. Install Git, Bash, `tar`, `flock`, GNU `mv`, and the [Flyway CLI](https://documentation.red-gate.com/flyway/reference/usage/command-line) on that agent. Both the agent and the home server need `python3` (use Python 3.12 with `venv` support) and access to a Python package index. If the agent runs in a container, mount the workstation's dev release directory into the container. Use a dedicated release directory with no spaces, writable by Jenkins. For production, the agent also needs OpenSSH (`ssh` and `ssh-agent`) and access to the home server's SSH and PostgreSQL endpoints, for example over your LAN or VPN. The home server needs `tar`, `flock`, and GNU `mv`.
-2. Under the Jenkins agent's **Node Properties → Environment variables**, configure dev first. Add the production settings only when you are ready to promote:
+1. On the homeserver Jenkins controller, create an inbound node named `homeserver-deploy` with one executor, remote root `/home/jenkins/agent`, and the `roadmap-homeserver` label. Restrict it to matching labels. Save the agent secret in a file outside the repository, readable only by the account running the container (UID 1000 in the image). Set `ROADMAP_JENKINS_AGENT_SECRET_FILE` to its absolute path and run `docker compose -f deploy/jenkins-agent/compose.yaml up -d --build`. The agent uses host networking for the controller and PostgreSQL loopback endpoints. The SSH deployment account still needs Bash, tar, flock, GNU mv, and Python 3.12 with venv support.
+2. Under the node's **Node Properties → Environment variables**, configure:
 
    | Variable | Example or purpose |
    | --- | --- |
-   | `DEV_DEPLOY_ROOT` | `/srv/de-90-roadmap-dev` on the workstation, or the equivalent mount path inside the Jenkins agent |
-   | `DEV_FLYWAY_URL` | `jdbc:postgresql://localhost:5432/roadmap_dev` (use the database address **from the agent**, which may differ inside Docker) |
-   | `PROD_DEPLOY_ROOT` | `/srv/de-90-roadmap` on the home server, writable by the SSH account |
-   | `PROD_FLYWAY_URL` | `jdbc:postgresql://home-server:5432/roadmap_prod` (use a separate database from dev) |
-   | `DEPLOY_SSH_TARGET` | `deploy@home-server` |
+   | `PROD_DEPLOY_ROOT` | `/srv/de-90-roadmap`, writable by the SSH account |
+   | `PROD_FLYWAY_URL` | `jdbc:postgresql://127.0.0.1:15432/roadmap_prod` |
+   | `DEPLOY_SSH_TARGET` | `roadmap-deploy@192.168.1.195` |
    | `DEPLOY_SSH_PORT` | Optional; defaults to `22` |
 
-3. Install the Pipeline, Git, and Credentials Binding plugins and add `roadmap-dev-postgres` as a **Username with password** credential. For home-server promotion, install the SSH Agent plugin and add the credentials below. Scope them to the deployment job's folder rather than sharing with untrusted jobs. Keep usernames and passwords out of the JDBC URLs. Each DB role needs permission to apply migrations in its own database. Let it create Flyway's `de90_roadmap_deploy` schema, or have an admin create the schema owned by that role.
+3. Install the Pipeline, Git, Credentials Binding, and SSH Agent plugins. Configure the credentials below. Scope them to the deployment job's folder rather than sharing with untrusted jobs. Keep usernames and passwords out of the JDBC URL. The PostgreSQL role needs permission to apply migrations and to create Flyway's `de90_roadmap_deploy` schema, unless an admin has already created it for that role.
 
    | ID | Kind and value |
    | --- | --- |
@@ -88,29 +86,28 @@ Jenkins deploys the Git commit selected by the job to **dev on your workstation*
    | `roadmap-prod-ssh` | **SSH Username with private key** for the account in `DEPLOY_SSH_TARGET`; authorize its public key on the home server |
    | `roadmap-prod-known-hosts` | **Secret file** containing the home server's verified SSH `known_hosts` entry |
 
-4. Configure the Jenkins job as **Pipeline script from SCM → Git**, with this repository and script path `Jenkinsfile`. Use a branch whose pipeline changes are trusted before adding production credentials. Don't run unreviewed branches or PRs in the production-capable job. If you want dev deploys on push, configure a GitHub webhook or enable **Poll SCM** (`H/5 * * * *`); the promotion parameter defaults to off.
+4. Configure the Jenkins job as **Pipeline script from SCM → Git**, with this repository, the trusted main branch, and script path `Jenkinsfile`. Don't run unreviewed branches or PRs in the production-capable job. SCM-triggered builds check out the commit but do not deploy it.
 
-### Deploy and promote
+### Deploy to the homeserver
 
-1. For dev only, run the job with `PROMOTE_TO_HOME_SERVER` unchecked. Test the dev database and run jobs from your local dev release as needed. The dev-only build never uses the production credentials.
-2. To promote, use **Build with Parameters** with `PROMOTE_TO_HOME_SERVER` checked. Jenkins deploys to dev and pauses. The approval prompt shows the full Git commit. Verify that this is the commit you tested (or test it now), then click **Deploy to home server**. Jenkins uses the same checkout for production, even if the branch advances while you are testing. If dev fails, or you abort or leave approval unanswered for two hours, production does not run.
+Use **Build with Parameters** and check `PROMOTE_TO_HOME_SERVER`. Verify the commit shown in the approval prompt, then select **Deploy to home server**. Jenkins deploys the same checkout even if the branch advances while the build is waiting. Without approval, the production database and active release are not touched.
 
-### Vault and dev PostgreSQL
+### Vault and optional workstation PostgreSQL
 
 The homeserver's [Vault stack](deploy/vault/compose.yaml) runs independently of Jenkins and PostgreSQL. Update it from a trusted Git checkout on the homeserver with `docker compose -f deploy/vault/compose.yaml up -d`. Its API and UI bind to the homeserver loopback only. From the workstation, keep this SSH tunnel open:
 
 ```bash
-ssh -N -L 8200:127.0.0.1:8200 satish@192.168.1.195
+ssh -N -L 127.0.0.1:18200:127.0.0.1:8200 satish@192.168.1.195
 ```
 
 Use the `userpass` auth method. The `roadmap-local` login reads `secret/local/postgres`; the `roadmap-homeserver` login reads `secret/homeserver/postgres`. Git stores the [policies](deploy/vault/policies) but not login passwords, database passwords, or unseal keys. After a Vault restart, the operator must unseal it using the separately backed-up key shares before clients can read credentials.
 
-To start a fresh dev database from the repository on your workstation, sign in to Vault and start only the PostgreSQL service:
+If you want a database for your own development, sign in to Vault on your workstation and start only the PostgreSQL service. Jenkins does not use this database:
 
 ```bash
 (
     set -e
-    export VAULT_ADDR=http://127.0.0.1:8200
+    export VAULT_ADDR=http://127.0.0.1:18200
     vault login -no-print -method=userpass username=roadmap-local
     export ROADMAP_POSTGRES_USER ROADMAP_POSTGRES_DB ROADMAP_POSTGRES_PORT ROADMAP_POSTGRES_PASSWORD
     ROADMAP_POSTGRES_USER=$(vault kv get -field=username secret/local/postgres)
@@ -121,7 +118,7 @@ To start a fresh dev database from the repository on your workstation, sign in t
 )
 ```
 
-On an empty volume this initializes the database and its login, not application tables. On an existing volume, updating a Vault value does not rotate the database password. Jenkins still uses its configured credentials: update `roadmap-dev-postgres` with the Vault values before running a normal dev build. The homeserver secret contains the existing database login; it does not replace or reinitialize the homeserver database.
+On an empty volume this initializes the database and its login, not application tables. On an existing volume, updating a Vault value does not rotate the database password. The homeserver Vault secret contains the existing database login. Jenkins uses the configured `roadmap-prod-postgres` credential.
 
 ### Run from Airflow
 

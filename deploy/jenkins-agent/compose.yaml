@@ -1,0 +1,25 @@
+name: roadmap-jenkins-agent
+
+services:
+  agent:
+    image: roadmap-jenkins-agent:local
+    build: .
+    network_mode: host
+    environment:
+      JENKINS_URL: http://127.0.0.1:8085/
+      JENKINS_AGENT_NAME: homeserver-deploy
+      JENKINS_AGENT_WORKDIR: /home/jenkins/agent
+      JENKINS_WEB_SOCKET: "true"
+    command: ["-secret", "@/run/secrets/jenkins_agent"]
+    secrets:
+      - jenkins_agent
+    volumes:
+      - workspace:/home/jenkins/agent
+    restart: unless-stopped
+
+secrets:
+  jenkins_agent:
+    file: ${ROADMAP_JENKINS_AGENT_SECRET_FILE:?Set the inbound agent secret file path}
+
+volumes:
+  workspace:
