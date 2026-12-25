@@ -1,0 +1,1 @@
+select * from DBT_LAB.RAW.ORDERS_FEED;

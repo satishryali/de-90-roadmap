@@ -3,15 +3,15 @@
   "fingerprints": {
     "semantic_manifest.json": {
       "size": 234,
-      "modified_secs": 1798162862
-    },
-    "manifest.json": {
-      "size": 588235,
-      "modified_secs": 1798162865
+      "modified_secs": 1798165319
     },
     "run_results.json": {
-      "size": 1752,
-      "modified_secs": 1798162865
+      "size": 1109,
+      "modified_secs": 1798165345
+    },
+    "manifest.json": {
+      "size": 592698,
+      "modified_secs": 1798165345
     }
   },
   "write_source": "DirectWrite",
