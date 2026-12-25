@@ -1,0 +1,13 @@
+snowflake_dev:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: AYXMWGO-AK55536
+      user: satish
+      password: "{{ env_var('DBT_ENV_SECRET_LAB_PASSWORD') }}"
+      role: SYSADMIN  
+      warehouse: DBT_LAB_WH
+      database: DBT_LAB
+      schema: DBT_DEV
+      threads: 4
