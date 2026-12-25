@@ -346,3 +346,429 @@ create or replace transient  table DBT_LAB.DBT_DEV.stg_demo
 Finished 'run' successfully for target 'dev' [4.7s]
 Processed: 1 model
 Summary: 1 total | 1 success
+==================== 2026-12-25T01:41:02.885822Z | 01a2aadb-d324-7cc2-9095-91fb7093a6d7 ====================
+01:41:02.885953 [info ]: dbt 2.0.20
+01:41:02.886128 [info ]: Started loading project
+01:41:02.886673 [info ]: Loading profiles.yml
+01:41:02.892590 [debug]:    Started loading packages
+01:41:02.893274 [debug]:     Loaded [  0.00s] packages
+01:41:02.894049 [info ]: Finished loading project [  0.01s]
+01:41:02.894334 [info ]: Started parsing (2 nodes)
+01:41:02.917661 [debug]:    Started building model nodes
+01:41:02.917686 [debug]:   Finished [  0.00s] building model nodes
+01:41:02.917803 [debug]:    Started building model nodes
+01:41:02.917824 [debug]:   Finished [  0.00s] building model nodes
+01:41:02.917898 [debug]: Finished parsing models/marts/daily_demo.sql [  0.00s]
+01:41:02.918024 [debug]:    Started resolving data tests
+01:41:02.918042 [debug]:   Finished [  0.00s] resolving data tests
+01:41:02.918251 [debug]: Finished parsing models/staging/stg_demo.sql [  0.00s]
+01:41:02.918291 [debug]:    Started building model nodes
+01:41:02.918321 [debug]:    Started resolving data tests
+01:41:02.918347 [debug]:   Finished [  0.00s] resolving data tests
+01:41:02.918844 [debug]:   Finished [  0.00s] building model nodes
+01:41:02.919165 [debug]:    Started resolving data tests
+01:41:02.919185 [debug]:   Finished [  0.00s] resolving data tests
+01:41:02.919625 [debug]:    Started typechecking macros
+01:41:02.981989 [debug]:   Finished [  0.06s] typechecking macros
+01:41:02.982531 [info ]: Finished parsing [  0.09s] (2 nodes, 0 skipped, 0 errors)
+01:41:02.989277 [info ]: Started scheduling
+01:41:02.989342 [info ]: Finished scheduling [  0.00s]
+01:41:02.990946 [info ]: Started building task graph
+01:41:02.991017 [info ]: Finished building task graph [  0.00s]
+01:41:02.992357 [debug]: Snowflake driver resolved: snowflake 0.21.0.dev+dbt0.21.26
+01:41:04.590184 [debug]: create_debug_span(...).entered() took 23.777µs
+01:41:04.676963 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 86.72456ms
+01:41:04.677029 [debug]: reader.schema() took 870ns
+01:41:04.680036 [debug]: batch-consume loop (for res in reader) took 2.977577ms
+01:41:04.683251 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 93.028032ms
+01:41:04.683478 [debug]: concat_batches + normalize_result_column_names took 157.381µs
+01:41:04.683593 [debug]: record_current_span_status_from_attrs took 64.195µs
+01:41:04.683642 [debug]: Query executed on node unknown:
+show terse schemas in database DBT_LAB
+    limit 10000
+/* {"app": "dbt", "connection_name": "", "dbt_version": "2.0.0", "profile_name": "snowflake_dev", "target_name": "dev"} */
+01:41:04.683766 [debug]: drop(query_span_guard) (span exit/export) took 128.868µs
+01:41:04.685127 [info ]: Started rendering (2 nodes)
+01:41:04.685319 [info ]: Started model DBT_DEV.stg_demo
+01:41:04.685400 [debug]: Started rendering model DBT_DEV.stg_demo
+01:41:04.685512 [info ]: Started model DBT_DEV.daily_demo
+01:41:04.685577 [debug]: Started rendering model DBT_DEV.daily_demo
+01:41:04.687648 [debug]: Compiled SQL for node model.my_dbt_project.daily_demo at target/compiled/my_dbt_project/models/marts/daily_demo.sql
+01:41:04.687654 [debug]: Compiled SQL for node model.my_dbt_project.stg_demo at target/compiled/my_dbt_project/models/staging/stg_demo.sql
+01:41:04.687987 [debug]: Finished rendering [  0.00s] model DBT_DEV.stg_demo [success]
+01:41:04.688219 [info ]: Started analyzing (2 nodes)
+01:41:04.688354 [debug]: Started analyzing model DBT_DEV.stg_demo
+01:41:04.688480 [debug]: Finished rendering [  0.00s] model DBT_DEV.daily_demo [success]
+01:41:04.688636 [info ]: Finished rendering [  0.00s] (2 nodes, 0 skipped, 0 errors)
+01:41:04.688727 [debug]: Started analyzing model DBT_DEV.daily_demo
+01:41:04.706508 [debug]: Finished analyzing [  0.02s] model DBT_DEV.stg_demo [success]
+01:41:04.706717 [info ]: Started running (2 nodes)
+01:41:04.706820 [info ]: Started running model DBT_DEV.stg_demo
+01:41:04.706887 [debug]: Finished analyzing [  0.02s] model DBT_DEV.daily_demo [success]
+01:41:04.706981 [info ]: Finished analyzing [  0.02s] (2 nodes, 0 skipped, 0 errors)
+01:41:04.707038 [info ]: Started running model DBT_DEV.daily_demo
+01:41:04.711536 [debug]: create_debug_span(...).entered() took 55.212µs
+01:41:04.875772 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 164.09692ms
+01:41:04.875794 [debug]: reader.schema() took 252ns
+01:41:04.876332 [debug]: batch-consume loop (for res in reader) took 532.315µs
+01:41:04.876783 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 165.175452ms
+01:41:04.876809 [debug]: concat_batches + normalize_result_column_names took 20.619µs
+01:41:04.876815 [debug]: record_current_span_status_from_attrs took 2.845µs
+01:41:04.876821 [debug]: Query executed on node model.my_dbt_project.daily_demo:
+SHOW OBJECTS IN SCHEMA "DBT_LAB"."DBT_DEV" LIMIT 10000
+01:41:04.876841 [debug]: drop(query_span_guard) (span exit/export) took 23.339µs
+01:41:04.877911 [debug]: Writing runtime sql for node "model.my_dbt_project.daily_demo"
+01:41:04.878331 [debug]: create_debug_span(...).entered() took 13.186µs
+01:41:05.024443 [debug]: create_debug_span(...).entered() took 94.168µs
+01:41:05.120191 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 95.594353ms
+01:41:05.120257 [debug]: reader.schema() took 723ns
+01:41:05.122622 [debug]: batch-consume loop (for res in reader) took 2.338629ms
+01:41:05.124757 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 100.254196ms
+01:41:05.124907 [debug]: concat_batches + normalize_result_column_names took 110.824µs
+01:41:05.124929 [debug]: record_current_span_status_from_attrs took 7.315µs
+01:41:05.124967 [debug]: Query executed on node model.my_dbt_project.stg_demo:
+SHOW OBJECTS IN SCHEMA "DBT_LAB"."DBT_DEV" LIMIT 10000
+01:41:05.125044 [debug]: drop(query_span_guard) (span exit/export) took 87.647µs
+01:41:05.130338 [debug]: Writing runtime sql for node "model.my_dbt_project.stg_demo"
+01:41:05.132237 [debug]: create_debug_span(...).entered() took 57.7µs
+01:41:05.512363 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 633.987243ms
+01:41:05.512430 [debug]: reader.schema() took 689ns
+01:41:05.516845 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 638.484122ms
+01:41:05.516933 [debug]: concat_batches + normalize_result_column_names took 36.173µs
+01:41:05.516956 [debug]: record_current_span_status_from_attrs took 7.572µs
+01:41:05.516977 [debug]: Query executed on node model.my_dbt_project.daily_demo:
+create or replace transient  table DBT_LAB.DBT_DEV.daily_demo
+    
+    
+    
+    
+    as (select 1 as order_id
+    )
+
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.my_dbt_project.daily_demo", "profile_name": "snowflake_dev", "target_name": "dev"} */
+01:41:05.517068 [debug]: drop(query_span_guard) (span exit/export) took 99.906µs
+01:41:05.521463 [info ]: Finished running [  0.81s] model DBT_DEV.daily_demo [success]
+01:41:05.521727 [info ]:  Succeeded model DBT_DEV.daily_demo (table) [2 of 2 in 0.83s]
+01:41:05.603997 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 471.640565ms
+01:41:05.604064 [debug]: reader.schema() took 639ns
+01:41:05.608404 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 476.112661ms
+01:41:05.608469 [debug]: concat_batches + normalize_result_column_names took 30µs
+01:41:05.608491 [debug]: record_current_span_status_from_attrs took 6.954µs
+01:41:05.608513 [debug]: Query executed on node model.my_dbt_project.stg_demo:
+create or replace transient  table DBT_LAB.DBT_DEV.stg_demo
+    
+    
+    
+    
+    as (select 1 as order_id
+    )
+
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "model.my_dbt_project.stg_demo", "profile_name": "snowflake_dev", "target_name": "dev"} */
+01:41:05.608625 [debug]: drop(query_span_guard) (span exit/export) took 121.111µs
+01:41:05.612769 [info ]: Finished running [  0.91s] model DBT_DEV.stg_demo [success]
+01:41:05.612960 [info ]: Finished running [  0.91s] (2 nodes, 0 skipped, 0 errors)
+01:41:05.613070 [info ]:  Succeeded model DBT_DEV.stg_demo (table) [1 of 2 in 0.93s]
+01:41:05.861993 [info ]: 
+==================== Execution Summary =====================
+Finished 'run' successfully for target 'dev' [3.0s]
+Processed: 2 models
+Summary: 2 total | 2 success
+==================== 2026-12-25T01:41:17.410938Z | 01a2aadc-0be1-7a52-976a-46f07ce193f6 ====================
+01:41:17.411068 [info ]: dbt 2.0.20
+01:41:17.411235 [info ]: Started loading project
+01:41:17.411738 [info ]: Loading profiles.yml
+01:41:17.415006 [debug]:    Started loading packages
+01:41:17.415364 [debug]:     Loaded [  0.00s] packages
+01:41:17.415768 [info ]: Finished loading project [  0.00s]
+01:41:17.415931 [info ]: Started parsing (2 nodes)
+01:41:17.437484 [debug]:    Started building model nodes
+01:41:17.437504 [debug]:   Finished [  0.00s] building model nodes
+01:41:17.437617 [debug]:    Started building model nodes
+01:41:17.437637 [debug]:   Finished [  0.00s] building model nodes
+01:41:17.437727 [debug]: Finished parsing models/marts/daily_demo.sql [  0.00s]
+01:41:17.437840 [debug]:    Started resolving data tests
+01:41:17.437856 [debug]:   Finished [  0.00s] resolving data tests
+01:41:17.438114 [debug]:    Started resolving data tests
+01:41:17.438139 [debug]:   Finished [  0.00s] resolving data tests
+01:41:17.438162 [debug]: Finished parsing models/staging/stg_demo.sql [  0.00s]
+01:41:17.438195 [debug]:    Started building model nodes
+01:41:17.438684 [debug]:   Finished [  0.00s] building model nodes
+01:41:17.438974 [debug]:    Started resolving data tests
+01:41:17.438991 [debug]:   Finished [  0.00s] resolving data tests
+01:41:17.439275 [debug]:    Started typechecking macros
+01:41:17.500284 [debug]:   Finished [  0.06s] typechecking macros
+01:41:17.500874 [info ]: Finished parsing [  0.08s] (2 nodes, 0 skipped, 0 errors)
+01:41:17.501109 [info ]: Started scheduling
+01:41:17.501164 [info ]: Finished scheduling [  0.00s]
+01:41:17.501185 [warn ]: [NoNodesForSelectionCriteria (dbt1092)]: The selection criterion 'fqn:status_codes' does not match any enabled nodes
+01:41:17.501202 [warn ]: [NoNodesSelected (dbt1601)]: Nothing to do. Try checking your model configs and model specification args
+01:41:18.452160 [info ]: 
+==================== Execution Summary =====================
+Finished 'seed' with 2 warnings for target 'dev' [1.0s]
+==================== 2026-12-25T01:41:28.957266Z | 01a2aadc-38fc-7232-96b5-3b9aaff60f21 ====================
+01:41:28.957369 [info ]: dbt 2.0.20
+01:41:28.957502 [info ]: Started loading project
+01:41:28.957860 [info ]: Loading profiles.yml
+01:41:28.961306 [debug]:    Started loading packages
+01:41:28.961726 [debug]:     Loaded [  0.00s] packages
+01:41:28.962158 [info ]: Finished loading project [  0.00s]
+01:41:28.962355 [info ]: Started parsing (2 nodes)
+01:41:28.986207 [debug]:    Started building model nodes
+01:41:28.986227 [debug]:    Started building model nodes
+01:41:28.986238 [debug]:   Finished [  0.00s] building model nodes
+01:41:28.986243 [debug]:   Finished [  0.00s] building model nodes
+01:41:28.986604 [debug]: Finished parsing models/marts/daily_demo.sql [  0.00s]
+01:41:28.986652 [debug]:    Started resolving data tests
+01:41:28.986674 [debug]:   Finished [  0.00s] resolving data tests
+01:41:28.986698 [debug]:    Started resolving data tests
+01:41:28.986724 [debug]:   Finished [  0.00s] resolving data tests
+01:41:28.987162 [debug]: Finished parsing models/staging/stg_demo.sql [  0.00s]
+01:41:28.987211 [debug]:    Started building model nodes
+01:41:28.987846 [debug]:   Finished [  0.00s] building model nodes
+01:41:28.988158 [debug]:    Started resolving data tests
+01:41:28.988184 [debug]:   Finished [  0.00s] resolving data tests
+01:41:28.989029 [debug]:    Started typechecking macros
+01:41:29.056271 [debug]:   Finished [  0.07s] typechecking macros
+01:41:29.056860 [info ]: Finished parsing [  0.09s] (2 nodes, 0 skipped, 0 errors)
+01:41:29.057091 [info ]: Started scheduling
+01:41:29.057165 [info ]: Finished scheduling [  0.00s]
+01:41:29.057185 [warn ]: [NoNodesForSelectionCriteria (dbt1092)]: The selection criterion 'fqn:status_codes' does not match any enabled nodes
+01:41:29.057206 [warn ]: [NoNodesSelected (dbt1601)]: Nothing to do. Try checking your model configs and model specification args
+01:41:29.926661 [info ]: 
+==================== Execution Summary =====================
+Finished 'seed' with 2 warnings for target 'dev' [969ms]
+==================== 2026-12-25T01:42:03.588635Z | 01a2aadc-c043-79b1-b7b6-931fb300af31 ====================
+01:42:03.588720 [info ]: dbt 2.0.20
+01:42:03.588830 [info ]: Started loading project
+01:42:03.589187 [info ]: Loading profiles.yml
+01:42:03.592445 [debug]:    Started loading packages
+01:42:03.592810 [debug]:     Loaded [  0.00s] packages
+01:42:03.593194 [info ]: Finished loading project [  0.00s]
+01:42:03.593357 [info ]: Started parsing (2 nodes)
+01:42:03.616251 [debug]:    Started building model nodes
+01:42:03.616255 [debug]:    Started building model nodes
+01:42:03.616277 [debug]:   Finished [  0.00s] building model nodes
+01:42:03.616277 [debug]:   Finished [  0.00s] building model nodes
+01:42:03.616569 [debug]: Finished parsing models/marts/daily_demo.sql [  0.00s]
+01:42:03.616628 [debug]:    Started resolving data tests
+01:42:03.616649 [debug]:    Started resolving data tests
+01:42:03.616655 [debug]:   Finished [  0.00s] resolving data tests
+01:42:03.616671 [debug]:   Finished [  0.00s] resolving data tests
+01:42:03.616956 [debug]: Finished parsing models/staging/stg_demo.sql [  0.00s]
+01:42:03.616991 [debug]:    Started building model nodes
+01:42:03.617524 [debug]:   Finished [  0.00s] building model nodes
+01:42:03.617816 [debug]:    Started resolving data tests
+01:42:03.617834 [debug]:   Finished [  0.00s] resolving data tests
+01:42:03.618208 [debug]:    Started typechecking macros
+01:42:03.680394 [debug]:   Finished [  0.06s] typechecking macros
+01:42:03.680998 [info ]: Finished parsing [  0.09s] (2 nodes, 0 skipped, 0 errors)
+01:42:03.681241 [info ]: Started scheduling
+01:42:03.681286 [info ]: Finished scheduling [  0.00s]
+01:42:03.681308 [warn ]: [NoNodesSelected (dbt1601)]: Nothing to do. Try checking your model configs and model specification args
+01:42:04.759867 [info ]: 
+==================== Execution Summary =====================
+Finished 'seed' with 1 warning for target 'dev' [1.2s]
+==================== 2026-12-25T01:43:00.903596Z | 01a2aadd-a025-7b10-99ff-4895756fe99f ====================
+01:43:00.903685 [info ]: dbt 2.0.20
+01:43:00.903798 [info ]: Started loading project
+01:43:00.904166 [info ]: Loading profiles.yml
+01:43:00.907795 [debug]:    Started loading packages
+01:43:00.908396 [debug]:     Loaded [  0.00s] packages
+01:43:00.909267 [info ]: Finished loading project [  0.01s]
+01:43:00.909501 [info ]: Started parsing (2 nodes)
+01:43:00.934100 [debug]:    Started building model nodes
+01:43:00.934125 [debug]:   Finished [  0.00s] building model nodes
+01:43:00.934125 [debug]:    Started building model nodes
+01:43:00.934139 [debug]:   Finished [  0.00s] building model nodes
+01:43:00.934418 [debug]:    Started resolving data tests
+01:43:00.934445 [debug]:   Finished [  0.00s] resolving data tests
+01:43:00.934448 [debug]:    Started resolving data tests
+01:43:00.934462 [debug]:   Finished [  0.00s] resolving data tests
+01:43:00.934601 [debug]: Finished parsing models/marts/daily_demo.sql [  0.00s]
+01:43:00.934888 [debug]: Finished parsing models/staging/stg_demo.sql [  0.00s]
+01:43:00.934919 [debug]:    Started building model nodes
+01:43:00.935366 [debug]:   Finished [  0.00s] building model nodes
+01:43:00.935625 [debug]:    Started resolving data tests
+01:43:00.935641 [debug]:   Finished [  0.00s] resolving data tests
+01:43:00.935896 [debug]:    Started typechecking macros
+01:43:00.997660 [debug]:   Finished [  0.06s] typechecking macros
+01:43:00.998257 [info ]: Finished parsing [  0.09s] (2 nodes, 0 skipped, 0 errors)
+01:43:00.998498 [info ]: Started scheduling
+01:43:00.998560 [info ]: Finished scheduling [  0.00s]
+01:43:00.999732 [info ]: Started building task graph
+01:43:00.999784 [info ]: Finished building task graph [  0.00s]
+01:43:01.002921 [debug]: Snowflake driver resolved: snowflake 0.21.0.dev+dbt0.21.26
+01:43:02.050651 [debug]: create_debug_span(...).entered() took 96.915µs
+01:43:02.125629 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 74.855462ms
+01:43:02.125649 [debug]: reader.schema() took 314ns
+01:43:02.126395 [debug]: batch-consume loop (for res in reader) took 736.858µs
+01:43:02.127438 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 76.728302ms
+01:43:02.127512 [debug]: concat_batches + normalize_result_column_names took 57.685µs
+01:43:02.127528 [debug]: record_current_span_status_from_attrs took 5.716µs
+01:43:02.127545 [debug]: Query executed on node unknown:
+show terse schemas in database DBT_LAB
+    limit 10000
+/* {"app": "dbt", "connection_name": "", "dbt_version": "2.0.0", "profile_name": "snowflake_dev", "target_name": "dev"} */
+01:43:02.127577 [debug]: drop(query_span_guard) (span exit/export) took 40.802µs
+01:43:02.128070 [info ]: Started rendering (1 nodes)
+01:43:02.128147 [info ]: Started seed DBT_DEV.status_codes
+01:43:02.128168 [debug]: Started rendering seed DBT_DEV.status_codes
+01:43:02.128343 [debug]: Finished rendering [  0.00s] seed DBT_DEV.status_codes [success]
+01:43:02.128393 [info ]: Finished rendering [  0.00s] (1 nodes, 0 skipped, 0 errors)
+01:43:02.128440 [info ]: Started running (1 nodes)
+01:43:02.128474 [info ]: Started running seed DBT_DEV.status_codes
+01:43:02.129573 [debug]: create_debug_span(...).entered() took 11.473µs
+01:43:02.200109 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 70.50281ms
+01:43:02.200131 [debug]: reader.schema() took 306ns
+01:43:02.200804 [debug]: batch-consume loop (for res in reader) took 665.578µs
+01:43:02.201367 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 71.783482ms
+01:43:02.201398 [debug]: concat_batches + normalize_result_column_names took 25.776µs
+01:43:02.201405 [debug]: record_current_span_status_from_attrs took 3.55µs
+01:43:02.201412 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+SHOW OBJECTS IN SCHEMA "DBT_LAB"."DBT_DEV" LIMIT 10000
+01:43:02.201434 [debug]: drop(query_span_guard) (span exit/export) took 26.283µs
+01:43:02.203049 [debug]: create_debug_span(...).entered() took 16.355µs
+01:43:02.426754 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 223.648696ms
+01:43:02.426820 [debug]: reader.schema() took 748ns
+01:43:02.431382 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 228.240322ms
+01:43:02.431494 [debug]: concat_batches + normalize_result_column_names took 30.252µs
+01:43:02.431524 [debug]: record_current_span_status_from_attrs took 8.399µs
+01:43:02.431569 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+create transient table DBT_LAB.DBT_DEV.status_codes (STATUS_CODE text,STATUS_LABEL text)
+/* {"app": "dbt", "dbt_version": "2.0.0", "node_id": "seed.my_dbt_project.status_codes", "profile_name": "snowflake_dev", "target_name": "dev"} */
+01:43:02.431661 [debug]: drop(query_span_guard) (span exit/export) took 102.427µs
+01:43:02.439466 [debug]: create_debug_span(...).entered() took 51.063µs
+01:43:02.519518 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 79.878553ms
+01:43:02.519602 [debug]: reader.schema() took 844ns
+01:43:02.524011 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 84.480118ms
+01:43:02.524072 [debug]: concat_batches + normalize_result_column_names took 24.539µs
+01:43:02.524095 [debug]: record_current_span_status_from_attrs took 8.563µs
+01:43:02.524118 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+BEGIN
+01:43:02.524178 [debug]: drop(query_span_guard) (span exit/export) took 70.692µs
+01:43:02.526993 [debug]: create_debug_span(...).entered() took 55.218µs
+01:43:02.985246 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 458.154504ms
+01:43:02.985268 [debug]: reader.schema() took 282ns
+01:43:02.985903 [debug]: batch-consume loop (for res in reader) took 628.735µs
+01:43:02.986526 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 459.492244ms
+01:43:02.986544 [debug]: concat_batches + normalize_result_column_names took 8.416µs
+01:43:02.986551 [debug]: record_current_span_status_from_attrs took 3.314µs
+01:43:02.986558 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+insert overwrite into DBT_LAB.DBT_DEV.status_codes (STATUS_CODE, STATUS_LABEL) values
+            ('P','Pending'),('C','Completed'),('R','Refunded')
+01:43:02.986583 [debug]: drop(query_span_guard) (span exit/export) took 28.87µs
+01:43:02.987101 [debug]: create_debug_span(...).entered() took 9.261µs
+01:43:03.207798 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 220.653256ms
+01:43:03.207865 [debug]: reader.schema() took 750ns
+01:43:03.212010 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 224.883951ms
+01:43:03.212084 [debug]: concat_batches + normalize_result_column_names took 23.349µs
+01:43:03.212107 [debug]: record_current_span_status_from_attrs took 8.264µs
+01:43:03.212132 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+COMMIT
+01:43:03.212189 [debug]: drop(query_span_guard) (span exit/export) took 68.245µs
+01:43:03.215793 [debug]: Writing runtime SQL for node "seed.my_dbt_project.status_codes"
+01:43:03.222003 [info ]: Finished running [  1.09s] seed DBT_DEV.status_codes [success]
+01:43:03.222234 [info ]: Finished running [  1.09s] (1 nodes, 0 skipped, 0 errors)
+01:43:03.222342 [info ]:  Succeeded seed  DBT_DEV.status_codes (table) [1 of 1 in 1.09s]
+01:43:03.425499 [info ]: 
+==================== Execution Summary =====================
+Finished 'seed' successfully for target 'dev' [2.5s]
+Processed: 1 seed
+Summary: 1 total | 1 success
+==================== 2026-12-25T01:51:52.600062Z | 01a2aae5-bd16-7b51-b739-45396c6496b7 ====================
+01:51:52.600184 [info ]: dbt 2.0.20
+01:51:52.600332 [info ]: Started loading project
+01:51:52.600726 [info ]: Loading profiles.yml
+01:51:52.604519 [debug]:    Started loading packages
+01:51:52.605173 [debug]:     Loaded [  0.00s] packages
+01:51:52.606067 [info ]: Finished loading project [  0.01s]
+01:51:52.606317 [info ]: Started parsing (2 nodes)
+01:51:52.631032 [debug]:    Started building model nodes
+01:51:52.631060 [debug]:   Finished [  0.00s] building model nodes
+01:51:52.631167 [debug]:    Started building model nodes
+01:51:52.631185 [debug]:   Finished [  0.00s] building model nodes
+01:51:52.631353 [debug]:    Started resolving data tests
+01:51:52.631375 [debug]:   Finished [  0.00s] resolving data tests
+01:51:52.631608 [debug]:    Started resolving data tests
+01:51:52.631631 [debug]:   Finished [  0.00s] resolving data tests
+01:51:52.631767 [debug]: Finished parsing models/marts/daily_demo.sql [  0.00s]
+01:51:52.632069 [debug]: Finished parsing models/staging/stg_demo.sql [  0.00s]
+01:51:52.632105 [debug]:    Started building model nodes
+01:51:52.632580 [debug]:   Finished [  0.00s] building model nodes
+01:51:52.632848 [debug]:    Started resolving data tests
+01:51:52.632864 [debug]:   Finished [  0.00s] resolving data tests
+01:51:52.633201 [debug]:    Started typechecking macros
+01:51:52.697112 [debug]:   Finished [  0.06s] typechecking macros
+01:51:52.697695 [info ]: Finished parsing [  0.09s] (2 nodes, 0 skipped, 0 errors)
+01:51:52.697905 [info ]: Started scheduling
+01:51:52.697967 [info ]: Finished scheduling [  0.00s]
+01:51:52.699498 [info ]: Started building task graph
+01:51:52.699565 [info ]: Finished building task graph [  0.00s]
+01:51:52.702605 [debug]: Snowflake driver resolved: snowflake 0.21.0.dev+dbt0.21.26
+01:51:53.947756 [debug]: create_debug_span(...).entered() took 26.857µs
+01:51:54.026264 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 78.442846ms
+01:51:54.026329 [debug]: reader.schema() took 643ns
+01:51:54.028994 [debug]: batch-consume loop (for res in reader) took 2.64092ms
+01:51:54.031701 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 83.921416ms
+01:51:54.031835 [debug]: concat_batches + normalize_result_column_names took 108.92µs
+01:51:54.031865 [debug]: record_current_span_status_from_attrs took 12.966µs
+01:51:54.031888 [debug]: Query executed on node unknown:
+show terse schemas in database DBT_LAB
+    limit 10000
+/* {"app": "dbt", "connection_name": "", "dbt_version": "2.0.0", "profile_name": "snowflake_dev", "target_name": "dev"} */
+01:51:54.031961 [debug]: drop(query_span_guard) (span exit/export) took 81.538µs
+01:51:54.033031 [info ]: Started rendering (1 nodes)
+01:51:54.033211 [info ]: Started seed DBT_DEV.status_codes
+01:51:54.033276 [debug]: Started rendering seed DBT_DEV.status_codes
+01:51:54.033561 [debug]: Finished rendering [  0.00s] seed DBT_DEV.status_codes [success]
+01:51:54.033790 [info ]: Finished rendering [  0.00s] (1 nodes, 0 skipped, 0 errors)
+01:51:54.033974 [info ]: Started running (1 nodes)
+01:51:54.034118 [info ]: Started running seed DBT_DEV.status_codes
+01:51:54.040942 [debug]: create_debug_span(...).entered() took 55.187µs
+01:51:54.131134 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 90.051679ms
+01:51:54.131213 [debug]: reader.schema() took 1.157µs
+01:51:54.134299 [debug]: batch-consume loop (for res in reader) took 3.039138ms
+01:51:54.136529 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 95.516386ms
+01:51:54.136739 [debug]: concat_batches + normalize_result_column_names took 112.902µs
+01:51:54.136895 [debug]: record_current_span_status_from_attrs took 9.625µs
+01:51:54.136933 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+SHOW OBJECTS IN SCHEMA "DBT_LAB"."DBT_DEV" LIMIT 10000
+01:51:54.137023 [debug]: drop(query_span_guard) (span exit/export) took 98.662µs
+01:51:54.146362 [debug]: create_debug_span(...).entered() took 48.21µs
+01:51:54.346529 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 200.028771ms
+01:51:54.346616 [debug]: reader.schema() took 761ns
+01:51:54.350859 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 204.426936ms
+01:51:54.350933 [debug]: concat_batches + normalize_result_column_names took 23.153µs
+01:51:54.350955 [debug]: record_current_span_status_from_attrs took 7.621µs
+01:51:54.350978 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+BEGIN
+01:51:54.351045 [debug]: drop(query_span_guard) (span exit/export) took 78.133µs
+01:51:54.353929 [debug]: create_debug_span(...).entered() took 50.712µs
+01:51:54.817080 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 463.040163ms
+01:51:54.817147 [debug]: reader.schema() took 789ns
+01:51:54.819368 [debug]: batch-consume loop (for res in reader) took 2.187517ms
+01:51:54.821759 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 467.778475ms
+01:51:54.821826 [debug]: concat_batches + normalize_result_column_names took 17.909µs
+01:51:54.821849 [debug]: record_current_span_status_from_attrs took 7.936µs
+01:51:54.821872 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+insert overwrite into DBT_LAB.DBT_DEV.status_codes (STATUS_CODE, STATUS_LABEL) values
+            ('P','Pending'),('C','Complete'),('R','Refunded')
+01:51:54.821963 [debug]: drop(query_span_guard) (span exit/export) took 102.578µs
+01:51:54.824894 [debug]: create_debug_span(...).entered() took 54.446µs
+01:51:55.028787 [debug]: stmt.execute() (submit+wait_for_completion, returns reader) took 203.750437ms
+01:51:55.028852 [debug]: reader.schema() took 623ns
+01:51:55.033526 [debug]: do_execute(conn) (closure: stmt.execute + schema + batch loop) took 208.555406ms
+01:51:55.033622 [debug]: concat_batches + normalize_result_column_names took 22.661µs
+01:51:55.033650 [debug]: record_current_span_status_from_attrs took 8.096µs
+01:51:55.033677 [debug]: Query executed on node seed.my_dbt_project.status_codes:
+COMMIT
+01:51:55.033741 [debug]: drop(query_span_guard) (span exit/export) took 78.566µs
+01:51:55.037445 [debug]: Writing runtime SQL for node "seed.my_dbt_project.status_codes"
+01:51:55.042603 [info ]: Finished running [  1.01s] seed DBT_DEV.status_codes [success]
+01:51:55.042777 [info ]: Finished running [  1.01s] (1 nodes, 0 skipped, 0 errors)
+01:51:55.042855 [info ]:  Succeeded seed  DBT_DEV.status_codes (table) [1 of 1 in 1.01s]
+01:51:55.604453 [info ]: 
+==================== Execution Summary =====================
+Finished 'seed' successfully for target 'dev' [3.0s]
+Processed: 1 seed
+Summary: 1 total | 1 success
