@@ -1,0 +1,21 @@
+{
+  "target_dir": "/home/satish/GIT/de-90-roadmap-clean/python/test/DBT/target",
+  "fingerprints": {
+    "semantic_manifest.json": {
+      "size": 234,
+      "modified_secs": 1798162320
+    },
+    "run_results.json": {
+      "size": 1076,
+      "modified_secs": 1798162324
+    },
+    "manifest.json": {
+      "size": 588235,
+      "modified_secs": 1798162324
+    }
+  },
+  "write_source": "DirectWrite",
+  "context_dir": null,
+  "context_fingerprints": {},
+  "source_identity": null
+}
