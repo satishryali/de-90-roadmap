@@ -1,0 +1,19 @@
+{
+	"name": "DestinationDataset_mm1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureBlobStorage1",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobStorageLocation",
+				"fileName": "PL_Copy_Incidents",
+				"folderPath": "raw",
+				"container": "adf-practive-v1"
+			}
+		}
+	}
+}
