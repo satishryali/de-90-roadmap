@@ -1,0 +1,16 @@
+{
+	"name": "project-01-workspace",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Enabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "4bfe0e03-34c5-4a0d-8707-6ca81f349a18",
+		"tenantId": "8a0ba847-6bff-4866-8471-085940355372"
+	}
+}
