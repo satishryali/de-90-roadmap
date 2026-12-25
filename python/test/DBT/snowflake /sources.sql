@@ -8,3 +8,5 @@ create table if not exists DBT_LAB.RAW.ORDERS_FEED (
 
 insert into DBT_LAB.RAW.ORDERS_FEED (order_id, status_code)
 values (101, 'C'), (102, 'P');
+
+select * from dbt_lab.raw.orders_feed;
