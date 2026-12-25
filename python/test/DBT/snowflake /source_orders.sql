@@ -1,0 +1,1 @@
+select * from DBT_LAB.DBT_DEV.STG_SOURCE_ORDERS;
