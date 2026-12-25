@@ -30,11 +30,24 @@ services:
     volumes:
       - jenkins_data:/var/jenkins_home
     restart: unless-stopped
-    
+  
+  mssql:
+    profiles: [sql_server]
+    container_name: sql_server
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Vinay@123"
+      MSSQL_PID: "Developer" 
+    ports:
+      - "127.0.0.1:1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
 
 volumes:
   pg_data:
   jenkins_data:
+  mssql_data:
 
 secrets:
   postgres_password:

@@ -1,7 +1,15 @@
 #configs
 config
+.env
+
 
 #ignoring unnecessary files
 .venv/
 __pycache__/
 *.pyc
+
+#logs
+*.log
+
+#compose.yaml
+compose.yaml
