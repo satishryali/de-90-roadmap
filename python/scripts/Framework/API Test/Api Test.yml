@@ -1,19 +1,14 @@
 info:
   name: Api Test
   type: http
+  seq: 1
 
 http:
   method: POST
-  url: http://localhost:8000/sales
+  url: http://localhost:8000/cusotmers
   body:
     type: json
-    data: |-
-      {
-        "product_name": "Keyboard",
-        "category": "Accessories",
-        "quantity": 2,
-        "unit_price": 25.00
-      }
+    data: '{"first_name": "Asha", "last_name": "Rao", "email": "asha@example.com"}'
   auth: inherit
 
 settings:
