@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: dim_sales_date
+    description: Daily time spine starting in 2020 and extending through 2049.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+        data_tests: [not_null, unique]
+
+semantic_models:
+  - name: finance_sales
+    description: Finance-approved daily sales and refunds in USD.
+    model: ref('daily_net_sales', version=2)
+    defaults:
+      agg_time_dimension: sales_date
+    entities:
+      - name: finance_day
+        type: primary
+        expr: sales_date
+    dimensions:
+      - name: sales_date
+        type: time
+        type_params:
+          time_granularity: day
+    measures:
+      - name: reported_net_sales
+        expr: net_sales
+        agg: sum
+
+metrics:
+  - name: retail_net_sales
+    label: Retail net sales (USD)
+    description: Payments less refunds on their UTC activity date.
+    type: simple
+    type_params:
+      measure: reported_net_sales
+
+saved_queries:
+  - name: retail_daily_net_sales
+    label: Daily net sales (USD)
+    description: Daily time series shared by Finance consumers.
+    query_params:
+      metrics: [retail_net_sales]
+      group_by: ["TimeDimension('metric_time', 'day')"]

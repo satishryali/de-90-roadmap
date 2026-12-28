@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Latest source version per order. loaded_at tracks the newest delivery, including older business versions.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+      - name: status_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('status_codes')
+                field: status_code
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+  - name: stg_order_items
+    description: One immutable row per order item.
+  - name: stg_payment_events
+    description: One row per delivery; several deliveries can represent the same financial event.
+  - name: stg_customers
+    description: Current tier per customer from the ingestion-owned feed.

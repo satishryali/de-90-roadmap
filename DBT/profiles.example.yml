@@ -1,0 +1,19 @@
+retail_finance:
+  target: dev
+  outputs:
+    dev: &snowflake
+      type: snowflake
+      account: "{{ env_var('DBT_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('DBT_SNOWFLAKE_USER') }}"
+      authenticator: "{{ env_var('DBT_SNOWFLAKE_AUTHENTICATOR', 'externalbrowser') }}"
+      role: "{{ env_var('DBT_SNOWFLAKE_ROLE') }}"
+      warehouse: "{{ env_var('DBT_SNOWFLAKE_WAREHOUSE', 'DBT_LAB_WH') }}"
+      database: "{{ env_var('DBT_SNOWFLAKE_DATABASE', 'DBT_LAB') }}"
+      schema: "{{ env_var('DBT_DEV_SCHEMA', 'DEV_SATISH') }}"
+      threads: 4
+    ci:
+      <<: *snowflake
+      schema: "{{ env_var('DBT_CI_SCHEMA') }}"
+    prod:
+      <<: *snowflake
+      schema: RETAIL_BUILD
