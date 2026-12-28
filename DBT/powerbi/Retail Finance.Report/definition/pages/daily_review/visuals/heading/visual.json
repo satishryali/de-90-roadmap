@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "heading",
+  "position": {"x": 24, "y": 18, "z": 0, "width": 1232, "height": 82, "tabOrder": 0},
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [{
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [{
+                "value": "Retail Finance | Daily Sales & Refunds",
+                "textStyle": {"fontFamily": "Segoe UI Semibold", "fontSize": "28px", "color": "#152A43"}
+              }]
+            },
+            {
+              "textRuns": [{
+                "value": "USD · UTC activity dates · Orders are shown separately by order date and current status.",
+                "textStyle": {"fontFamily": "Segoe UI", "fontSize": "15px", "color": "#475569"}
+              }]
+            }
+          ]
+        }
+      }]
+    }
+  }
+}
