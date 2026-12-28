@@ -1,0 +1,38 @@
+/// One row per UTC order date and current status, supplied by the dbt order status mart.
+table 'Daily Order Status'
+
+	measure Orders = SUM('Daily Order Status'[Order Count])
+		formatString: #,##0
+
+	column 'Order Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: ORDER_DATE
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Current Status'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: STATUS_LABEL
+
+	column 'Order Count'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: ORDER_COUNT
+
+	partition 'Daily Order Status' = m
+		mode: import
+		source =
+				let
+				    Orders = RetailMarts{[Name="DAILY_ORDER_STATUS", Kind="Table"]}[Data],
+				    Fields = Table.SelectColumns(Orders, {"ORDER_DATE", "STATUS_LABEL", "ORDER_COUNT"}),
+				    Typed = Table.TransformColumnTypes(Fields, {
+				        {"ORDER_DATE", type date}, {"STATUS_LABEL", type text}, {"ORDER_COUNT", Int64.Type}
+				    })
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table

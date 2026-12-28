@@ -4,7 +4,9 @@ A production-style Snowflake and dbt learning project. Finance gets daily gross 
 
 **Start here:** Set up the connection and run the baseline below. Then follow the [55 numbered labs](docs/labs.md). You don't need external data: the project includes deterministic fixtures and an optional million-row workload.
 
-**What you're building for:** Finance needs to trust its daily sales and refund numbers. The first milestone is to trace the baseline $100 from the Finance mart back to the raw payment.
+**What you're building for:** Finance needs to trust its daily sales and refund numbers. Open the [browser dashboard](dashboard/README.md) or the [Power BI starter report and business assignment](powerbi/README.md) to see what the dbt models feed and why you'd change them.
+
+To create the raw tables and load the fixtures through OpenCode, use the [Snowflake lab MCP server](mcp/README.md).
 
 ## The pipeline
 
@@ -59,7 +61,7 @@ dbt parse
 dbt debug --target dev
 ```
 
-The profile uses Snowflake `externalbrowser` by default for SAML SSO. To use Snowflake's local browser OAuth instead, set `DBT_SNOWFLAKE_AUTHENTICATOR=OAUTH_AUTHORIZATION_CODE`. A noninteractive job should use a dedicated user and an approved credential mechanism in its private profile. No credentials belong in the checkout. `dbt parse` and `dbt ls` can run without a warehouse login: supply dummy values for account, user, and role if you only want to inspect the project.
+The profile uses Snowflake `externalbrowser` by default for SAML SSO. If you use the same local browser OAuth sign-in as the MCP server, set `DBT_SNOWFLAKE_AUTHENTICATOR=OAUTH_AUTHORIZATION_CODE`. A noninteractive job should use a dedicated user and an approved credential mechanism in its private profile. No credentials belong in the checkout. `dbt parse` and `dbt ls` can run without a warehouse login: supply dummy values for account, user, and role if you only want to inspect the project.
 
 ## Run the first build
 
@@ -100,6 +102,7 @@ The release script takes a same-host lock. In a multi-host scheduler, put **buil
 ## Where to look
 
 - [55 hands-on labs](docs/labs.md): steps, prerequisites, and what to verify.
+- [Practice notes editor](../practice/DBT/dbt-notes.html): open the local HTML file to write notes and add screenshots.
 - [`models/`](models/), [`tests/`](tests/), and [`snapshots/`](snapshots/): the actual graph, tests, and customer history.
 - [`snowflake/`](snowflake/): lab bootstrap, ingest/replay fixtures, and scale SQL.
 - [`scripts/ci.sh`](scripts/ci.sh) and [`scripts/release.sh`](scripts/release.sh): isolated PR build and gated publication entry points. Connect them to your runner; no cloud jobs are created by this repository.

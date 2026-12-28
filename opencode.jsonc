@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "snowflake_lab": {
+        "type": "local",
+        "command": ["./DBT/.venv/bin/python", "-u", "DBT/mcp/snowflake_lab.py"],
+        "protocol": "legacy"
+      }
+    }
+  }
+}

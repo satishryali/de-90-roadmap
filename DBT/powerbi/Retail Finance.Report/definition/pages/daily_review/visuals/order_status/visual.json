@@ -1,0 +1,47 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "order_status",
+  "position": {"x": 804, "y": 282, "z": 3000, "width": 452, "height": 412, "tabOrder": 3000},
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {"Column": {"Expression": {"SourceRef": {"Entity": "Daily Order Status"}}, "Property": "Order Date"}},
+              "queryRef": "Daily Order Status.Order Date",
+              "nativeQueryRef": "Order Date"
+            },
+            {
+              "field": {"Column": {"Expression": {"SourceRef": {"Entity": "Daily Order Status"}}, "Property": "Current Status"}},
+              "queryRef": "Daily Order Status.Current Status",
+              "nativeQueryRef": "Current Status"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Order Status"}}, "Property": "Orders"}},
+              "queryRef": "Daily Order Status.Orders",
+              "nativeQueryRef": "Orders"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [{
+        "properties": {
+          "autoSizeColumnWidth": {"expr": {"Literal": {"Value": "true"}}},
+          "columnAdjustment": {"expr": {"Literal": {"Value": "'growToFit'"}}}
+        }
+      }]
+    },
+    "visualContainerObjects": {
+      "title": [{
+        "properties": {
+          "show": {"expr": {"Literal": {"Value": "true"}}},
+          "text": {"expr": {"Literal": {"Value": "'Order status by order date'"}}}
+        }
+      }]
+    }
+  }
+}
