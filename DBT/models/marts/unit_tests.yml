@@ -1,0 +1,54 @@
+version: 2
+
+unit_tests:
+  - name: daily_order_status_uses_latest_label
+    model: daily_order_status
+    given:
+      - input: ref('stg_orders')
+        rows:
+          - {order_at: '2025-01-06 10:00:00', status_code: C}
+          - {order_at: '2025-01-06 11:00:00', status_code: P}
+          - {order_at: '2025-01-06 12:00:00', status_code: R}
+      - input: ref('status_codes')
+        rows:
+          - {status_code: C, status_label: Complete}
+          - {status_code: P, status_label: Pending}
+          - {status_code: R, status_label: Refunded}
+    expect:
+      rows:
+        - {order_date: '2025-01-06', status_label: Complete, order_count: 1}
+        - {order_date: '2025-01-06', status_label: Pending, order_count: 1}
+        - {order_date: '2025-01-06', status_label: Refunded, order_count: 1}
+
+  - name: payment_event_full_refresh_deduplicates_deliveries
+    model: fct_payment_events
+    overrides:
+      macros:
+        is_incremental: false
+    given:
+      - input: ref('stg_payment_events')
+        format: csv
+        fixture: payment_deliveries
+    expect:
+      rows:
+        - {payment_event_id: PAY-101, sales_date: '2025-01-06', net_sales: 100.00}
+        - {payment_event_id: REF-101, sales_date: '2025-01-07', net_sales: -30.00}
+
+  - name: payment_event_incremental_uses_ingestion_time
+    model: fct_payment_events
+    overrides:
+      macros:
+        is_incremental: true
+      vars:
+        ingestion_lookback_days: 0
+    given:
+      - input: ref('stg_payment_events')
+        format: csv
+        fixture: payment_deliveries
+      - input: this
+        format: sql
+        rows: |
+          select '2025-01-08 00:00:00'::timestamp_ntz as loaded_at
+    expect:
+      rows:
+        - {payment_event_id: REF-101, sales_date: '2025-01-07', net_sales: -30.00}

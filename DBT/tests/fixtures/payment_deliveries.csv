@@ -1,0 +1,4 @@
+ingestion_id,payment_event_id,order_id,event_type,event_at,amount,loaded_at
+delivery-1,PAY-101,101,payment,2025-01-06 10:00:00,100.00,2025-01-06 10:01:00
+delivery-2,REF-101,101,refund,2025-01-07 14:00:00,30.00,2025-01-08 10:00:00
+delivery-3,REF-101,101,refund,2025-01-07 14:00:00,30.00,2025-01-08 10:01:00

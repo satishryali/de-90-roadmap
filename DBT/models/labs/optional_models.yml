@@ -1,0 +1,6 @@
+version: 2
+
+models:
+  - name: status_snowpark
+    config:
+      enabled: "{{ var('enable_python_lab') }}"
