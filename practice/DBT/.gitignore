@@ -1,0 +1,5 @@
+/.user.yml
+/profiles.yml
+/logs/
+/target/
+/dbt_packages/

@@ -1,0 +1,13 @@
+retail_finance:
+  target: practice
+  outputs:
+    practice:
+      type: snowflake
+      account: "{{ env_var('DBT_SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('DBT_SNOWFLAKE_USER') }}"
+      authenticator: "{{ env_var('DBT_SNOWFLAKE_AUTHENTICATOR', 'OAUTH_AUTHORIZATION_CODE') }}"
+      database: DBT_LAB
+      role: "{{ env_var('DBT_SNOWFLAKE_ROLE') }}"
+      schema: "{{ env_var('DBT_PRACTICE_SCHEMA') }}"
+      threads: 1
+      warehouse: DBT_LAB_WH

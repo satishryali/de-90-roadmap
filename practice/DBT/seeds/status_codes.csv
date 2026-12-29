@@ -1,0 +1,6 @@
+status_code,status_label
+C,Complete
+P,Pending
+R,Refunded
+X,Cancelled
+D,Delete
