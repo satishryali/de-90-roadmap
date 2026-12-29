@@ -1,0 +1,6 @@
+selectors:
+  - name: finance_pipeline
+    description: "Execute finance models"
+    definition:
+      method: tag
+      value: finance

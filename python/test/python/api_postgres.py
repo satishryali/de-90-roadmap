@@ -2,10 +2,9 @@ import psycopg2
 
 conn = psycopg2.connect(
     host = '192.168.1.195',
-    port = 22,
-    user = 'satish',
+    port = 15432,
+    user = 'roadmap_practice',
     dbname = 'roadmap_practice',
-    password = 'A0KghJXTuqfPVkQ-D2sUJiZ4-ScdL42ZRgBDwlh5'
 )
 
 cur = conn.cursor()
