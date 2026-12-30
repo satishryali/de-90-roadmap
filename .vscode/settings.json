@@ -11,5 +11,12 @@
     "github.copilot.enable": {
         "*": false
     },
-    "github.copilot.nextEditSuggestions.enabled": false
+    "github.copilot.nextEditSuggestions.enabled": false,
+    "files.associations": {
+        "*.sql": "jinja-sql"
+    },
+    "[jinja-sql]": {
+        "editor.defaultFormatter": "henriblancke.vscode-dbt-formatter",
+        "editor.formatOnSave": true
+    }
 }
