@@ -1,0 +1,4 @@
+def model(dbt,session):
+    dbt.config(materialized = 'table')
+    df = dbt.ref('stg_orders')
+    return df
