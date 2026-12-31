@@ -1,0 +1,17 @@
+version: 2
+
+models:
+  - name: audit_probe
+    description: Intentionally fails a test so you can inspect hooks, retry, and skipped descendants.
+    columns:
+      - name: deliberately_bad_amount
+        data_tests:
+          - nonnegative:
+              config:
+                severity: "{{ var('audit_test_severity', 'error') }}"
+                warn_if: "> 0"
+                error_if: "> 0"
+                store_failures: true
+  - name: microbatch_payment_days
+    config:
+      event_time: sales_date

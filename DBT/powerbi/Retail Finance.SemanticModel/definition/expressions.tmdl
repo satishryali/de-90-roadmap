@@ -1,0 +1,24 @@
+expression SnowflakeServer = "your-org-your-account.snowflakecomputing.com" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+expression SnowflakeWarehouse = "DBT_LAB_WH" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+expression SnowflakeDatabase = "DBT_LAB" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+expression MartSchema = "DEV_SATISH_RETAIL_MARTS" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	annotation PBI_ResultType = Text
+
+expression SnowflakeRole = "" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=false]
+	annotation PBI_ResultType = Text
+
+expression RetailMarts =
+		let
+		    Options = if Text.Trim(SnowflakeRole) = "" then [Implementation="2.0"] else [Implementation="2.0", Role=SnowflakeRole],
+		    Server = Snowflake.Databases(SnowflakeServer, SnowflakeWarehouse, Options),
+		    Database = Server{[Name=SnowflakeDatabase, Kind="Database"]}[Data],
+		    Schema = Database{[Name=MartSchema, Kind="Schema"]}[Data]
+		in
+		    Schema
+	annotation PBI_ResultType = Table

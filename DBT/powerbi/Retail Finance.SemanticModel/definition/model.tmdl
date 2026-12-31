@@ -1,0 +1,12 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-US
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["SnowflakeServer","SnowflakeWarehouse","SnowflakeDatabase","MartSchema","SnowflakeRole","RetailMarts","Daily Sales","Daily Order Status"]
+
+ref table 'Daily Sales'
+ref table 'Daily Order Status'

@@ -1,5 +1,5 @@
 import requests
-from fastapi import FastAPI,HTTPException
+from fastapi import FastAPI,HTTPException,Body
 
 app = FastAPI()
 
@@ -12,7 +12,6 @@ def get_customer(customer_id:int):
         port = 15432,
         user = 'roadmap_practice',
         dbname = 'roadmap_practice',
-        password = 'A0KghJXTuqfPVkQ-D2sUJiZ4-ScdL42ZRgBDwlh5'
     )
     cur = conn.cursor()
 
@@ -29,8 +28,8 @@ def get_customer(customer_id:int):
     conn.close()
     print("Connection closed")
 
-@app.patch("customers/{customer_id}")
-def update_customer(customer_id):
+@app.patch("/customers/{customer_id}")
+def update_customer(customer_id:int,status:str = Body(embed=True)):
     import psycopg2
 
     conn = psycopg2.connect(
@@ -38,15 +37,18 @@ def update_customer(customer_id):
         port = 15432,
         user = 'roadmap_practice',
         dbname = 'roadmap_practice',
-        password = 'A0KghJXTuqfPVkQ-D2sUJiZ4-ScdL42ZRgBDwlh5'
     )
     cur = conn.cursor()
 
-    cur.execute("update roadmap_practice.public.customers set status = 'Inactive' where id = %s",(customer_id,))
-
+    cur.execute("update roadmap_practice.public.customers set status = %s where id = %s RETURNING id, status;",(status, customer_id))
+    conn.commit()
     print("Connection successfull")
 
     data = cur.fetchall()
+
+    if not data:
+        raise HTTPException(status_code = 404,detail = "Customer not found")
+
     for i in data:
         return i
 

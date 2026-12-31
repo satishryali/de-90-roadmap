@@ -1,0 +1,22 @@
+selectors:
+  - name: finance
+    description: Build the Finance mart versions and their parents.
+    definition:
+      method: tag
+      value: finance
+      parents: true
+  - name: release
+    description: Build all warehouse models except opt-in labs and run their tests.
+    definition:
+      union:
+        - method: resource_type
+          value: model
+        - method: resource_type
+          value: snapshot
+        - method: resource_type
+          value: seed
+        - method: source
+          value: raw
+        - exclude:
+            - method: tag
+              value: lab

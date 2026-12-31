@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "finance_totals",
+  "position": {"x": 24, "y": 108, "z": 1000, "width": 1232, "height": 150, "tabOrder": 1000},
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Gross Payments"}},
+              "queryRef": "Daily Sales.Gross Payments",
+              "nativeQueryRef": "Gross Payments"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Refunds"}},
+              "queryRef": "Daily Sales.Refunds",
+              "nativeQueryRef": "Refunds"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Net Sales"}},
+              "queryRef": "Daily Sales.Net Sales",
+              "nativeQueryRef": "Net Sales"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "value": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "30D"}}}}, "selector": {"id": "default"}}],
+      "label": [{"properties": {"fontSize": {"expr": {"Literal": {"Value": "13D"}}}}, "selector": {"id": "default"}}]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: status_codes
+    description: Small, versioned mapping owned by the analytics team.
+    columns:
+      - name: status_code
+        data_tests: [not_null, unique]
+      - name: status_label
+        data_tests: [not_null]

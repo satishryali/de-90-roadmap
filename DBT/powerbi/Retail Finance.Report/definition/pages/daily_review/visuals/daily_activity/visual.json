@@ -1,0 +1,57 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json",
+  "name": "daily_activity",
+  "position": {"x": 24, "y": 282, "z": 2000, "width": 760, "height": 412, "tabOrder": 2000},
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {"Column": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Activity Date"}},
+              "queryRef": "Daily Sales.Activity Date",
+              "nativeQueryRef": "Activity Date"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Gross Payments"}},
+              "queryRef": "Daily Sales.Gross Payments",
+              "nativeQueryRef": "Gross Payments"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Refunds"}},
+              "queryRef": "Daily Sales.Refunds",
+              "nativeQueryRef": "Refunds"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Net Sales"}},
+              "queryRef": "Daily Sales.Net Sales",
+              "nativeQueryRef": "Net Sales"
+            },
+            {
+              "field": {"Measure": {"Expression": {"SourceRef": {"Entity": "Daily Sales"}}, "Property": "Payment Events"}},
+              "queryRef": "Daily Sales.Payment Events",
+              "nativeQueryRef": "Payment Events"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "columnHeaders": [{
+        "properties": {
+          "autoSizeColumnWidth": {"expr": {"Literal": {"Value": "true"}}},
+          "columnAdjustment": {"expr": {"Literal": {"Value": "'growToFit'"}}}
+        }
+      }]
+    },
+    "visualContainerObjects": {
+      "title": [{
+        "properties": {
+          "show": {"expr": {"Literal": {"Value": "true"}}},
+          "text": {"expr": {"Literal": {"Value": "'Payments and refunds by activity date'"}}}
+        }
+      }]
+    }
+  }
+}

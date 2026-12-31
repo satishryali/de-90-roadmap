@@ -1,0 +1,39 @@
+name: retail_finance
+version: '1.0.0'
+config-version: 2
+require-dbt-version: [">=1.12.8", "<1.13.0"]
+profile: retail_finance
+
+model-paths: [models]
+analysis-paths: [analyses]
+seed-paths: [seeds]
+test-paths: [tests]
+snapshot-paths: [snapshots]
+macro-paths: [macros]
+clean-targets: [target, dbt_packages]
+
+vars:
+  ingestion_lookback_days: 2
+  enable_labs: false
+  enable_python_lab: false
+  enable_microbatch_lab: false
+  enable_dynamic_lab: false
+  enable_audit: false
+
+models:
+  retail_finance:
+    +query_tag: retail_finance
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+      +schema: marts
+    labs:
+      +schema: labs
+      +tags: [lab]
+
+on-run-start: "{{ audit_invocation_start() }}"
+on-run-end: "{{ audit_invocation_end(results) }}"

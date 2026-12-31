@@ -1,0 +1,77 @@
+version: 2
+
+groups:
+  - name: finance
+    owner:
+      name: Retail Finance
+      email: finance@example.com
+  - name: reporting
+    owner:
+      name: Retail Reporting
+      email: reporting@example.com
+
+models:
+  - name: daily_order_status
+    description: Order counts by UTC order date and current order status.
+  - name: fct_orders
+    description: One row per order. Merchandise total comes from items; it is not the amount paid.
+    columns:
+      - name: order_id
+        data_tests: [not_null, unique]
+  - name: fct_payment_events
+    description: One row per immutable payment or refund. Refunds are positive amounts subtracted from gross payments.
+    config:
+      group: finance
+      access: private
+    columns:
+      - name: payment_event_id
+        data_tests: [not_null, unique]
+      - name: sales_date
+        data_tests: [not_null]
+  - name: daily_net_sales
+    description: Finance activity by UTC event date, in USD. A refund is attributed to its own event date.
+    latest_version: 2
+    config:
+      group: finance
+      access: public
+      contract:
+        enforced: true
+      tags: [finance]
+    columns:
+      - name: sales_date
+        data_type: date
+        constraints:
+          - type: not_null
+        data_tests: [not_null, unique]
+      - name: gross_payments
+        data_type: number(18, 2)
+        data_tests: [not_null, nonnegative]
+      - name: refunds
+        data_type: number(18, 2)
+        data_tests: [not_null, nonnegative]
+      - name: net_sales
+        data_type: number(18, 2)
+        data_tests: [not_null]
+    versions:
+      - v: 1
+      - v: 2
+        columns:
+          - include: all
+          - name: event_count
+            data_type: number(38, 0)
+            data_tests: [not_null, nonnegative]
+  - name: finance_legacy_report
+    description: Reporting-owned view that still consumes version 1 of the public Finance contract.
+    config:
+      group: reporting
+
+exposures:
+  - name: finance_dashboard
+    type: dashboard
+    maturity: medium
+    description: Finance dashboard reads the stable published Snowflake view. This dependency points to its current dbt input.
+    depends_on:
+      - ref('daily_net_sales', version=2)
+    owner:
+      name: Retail Finance
+      email: finance@example.com

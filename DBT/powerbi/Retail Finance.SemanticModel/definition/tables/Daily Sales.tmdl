@@ -1,0 +1,62 @@
+/// One row per UTC payment or refund activity date, supplied by the dbt Finance mart.
+table 'Daily Sales'
+
+	measure 'Gross Payments' = SUM('Daily Sales'[Gross USD])
+		formatString: $#,##0.00;($#,##0.00);$0.00
+
+	measure Refunds = SUM('Daily Sales'[Refund USD])
+		formatString: $#,##0.00;($#,##0.00);$0.00
+
+	/// The business calculation is performed in dbt. Power BI totals the daily values.
+	measure 'Net Sales' = SUM('Daily Sales'[Net USD])
+		formatString: $#,##0.00;($#,##0.00);$0.00
+
+	measure 'Payment Events' = SUM('Daily Sales'[Event Count])
+		formatString: #,##0
+
+	column 'Activity Date'
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		summarizeBy: none
+		sourceColumn: SALES_DATE
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Gross USD'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: GROSS_PAYMENTS
+
+	column 'Refund USD'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: REFUNDS
+
+	column 'Net USD'
+		dataType: decimal
+		isHidden
+		summarizeBy: none
+		sourceColumn: NET_SALES
+
+	column 'Event Count'
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: EVENT_COUNT
+
+	partition 'Daily Sales' = m
+		mode: import
+		source =
+				let
+				    Sales = RetailMarts{[Name="DAILY_NET_SALES_V2", Kind="Table"]}[Data],
+				    Fields = Table.SelectColumns(Sales, {"SALES_DATE", "GROSS_PAYMENTS", "REFUNDS", "NET_SALES", "EVENT_COUNT"}),
+				    Typed = Table.TransformColumnTypes(Fields, {
+				        {"SALES_DATE", type date}, {"GROSS_PAYMENTS", Currency.Type},
+				        {"REFUNDS", Currency.Type}, {"NET_SALES", Currency.Type}, {"EVENT_COUNT", Int64.Type}
+				    })
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
