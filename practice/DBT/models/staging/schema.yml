@@ -24,3 +24,15 @@ models:
         data_tests:
           - not_null
           - unique
+  - name: stg_order_items
+    columns: 
+      - name: quantity
+        data_tests:
+          - positive_value
+      - name: unit_price
+        data_tests:
+          - positive_value
+          - min_max_amount:
+              arguments: 
+                min_amount: 100
+                max_amount: 900 
