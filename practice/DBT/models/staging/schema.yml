@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: stg_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - unique
+      - name: status_code
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['C','P','R','X']
+      - name: customer_id
+        data_tests:
+          - relationships:
+              arguments: 
+                to: ref('stg_customers')
+                field: customer_id
+  - name: stg_customers 
+    columns: 
+      - name: customer_id
+        data_tests:
+          - not_null
+          - unique
+  - name: stg_order_items
+    columns: 
+      - name: quantity
+        data_tests:
+          - positive_value
+      - name: unit_price
+        data_tests:
+          - positive_value
+          - min_max_amount:
+              arguments: 
+                min_amount: 100
+                max_amount: 900 
