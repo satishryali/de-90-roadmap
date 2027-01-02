@@ -157,6 +157,69 @@ having order_count > 17
  order by order_count desc;
 
 --grouping sets
-select status,count(order_id) as order_count
-from orders 
-group by GROUPING SETS(( status ), ());
+select status,
+       count(order_id) as order_count
+  from orders
+ group by grouping sets ( ( status ),( ) );
+
+--CUBE (GROUPING)
+select status,
+       salesman_id,
+       count(*) as order_count
+  from orders
+ group by cube(status,
+               salesman_id)
+ order by status,
+          salesman_id;
+
+--ROLLUP (GROUPING)
+select status,
+       salesman_id,
+       count(*) as order_count
+  from orders
+ group by rollup(status,
+                 salesman_id)
+ order by status,
+          salesman_id;
+
+--union 
+select product_id
+  from inventories
+ where warehouse_id = 2
+union
+select product_id
+  from inventories
+ where warehouse_id = 8
+ order by product_id;
+
+-- intersect
+select product_id
+  from inventories
+ where warehouse_id = 2
+intersect
+select product_id
+  from inventories
+ where warehouse_id = 8
+ order by product_id;
+
+ -- minus
+
+select product_id
+  from inventories
+ where warehouse_id = 2
+minus
+select product_id
+  from inventories
+ where warehouse_id = 8
+ order by product_id;
+
+
+ --scalar subquery
+
+select product_name,
+       list_price
+  from products
+ where list_price > (
+   select avg(list_price)
+     from products
+);
