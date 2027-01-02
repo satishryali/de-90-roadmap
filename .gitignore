@@ -10,6 +10,11 @@ __pycache__/
 
 #logs
 *.log
+dag_processor
 
 #compose.yaml
 compose.yaml
+
+#.files
+.opencode
+.agents
